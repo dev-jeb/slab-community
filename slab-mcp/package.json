@@ -1,15 +1,18 @@
 {
   "name": "slab-mcp",
-  "version": "0.2.2",
-  "description": "MCP server for the slab trading-card API — lets a local AI agent search the catalog, read pricing, and manage a collection.",
+  "version": "0.3.0",
+  "description": "MCP server for slab, the hockey card collection site: lets an AI agent look up any card down to the exact parallel, read its prices and sales, and see a collection. Talks only to the slab API, with your API key.",
   "license": "MIT",
   "type": "module",
   "keywords": [
     "mcp",
     "modelcontextprotocol",
+    "mcp-server",
     "slab",
-    "trading-cards",
     "hockey-cards",
+    "trading-cards",
+    "sports-cards",
+    "card-prices",
     "ai-agent"
   ],
   "homepage": "https://github.com/dev-jeb/slab-community/tree/main/slab-mcp#readme",
@@ -32,13 +35,18 @@
     "slab-mcp": "dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/generated",
+    "!dist/**/*.map"
   ],
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/index.ts",
     "test": "node --import tsx --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "api:sync": "node scripts/sync-api.mjs",
+    "api:check": "node scripts/sync-api.mjs --check",
+    "smoke": "npm run build && node scripts/smoke.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
@@ -47,6 +55,7 @@
   },
   "devDependencies": {
     "@types/node": "^20",
+    "openapi-typescript": "7.13.0",
     "tsx": "^4.19.0",
     "typescript": "^5"
   }

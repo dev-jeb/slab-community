@@ -17,6 +17,7 @@
  */
 
 import { z } from 'zod';
+import { api } from '../client.js';
 import { text } from '../format.js';
 import type { MetricInfo } from '../format.js';
 import { READ_ONLY, defineTool } from './types.js';
@@ -26,8 +27,8 @@ export const getVocab = defineTool({
   title: 'Values the API accepts',
   description:
     'Every value slab will accept: copy statuses, acquisition types, cost categories, grades, ' +
-    'sealed formats, sort grammars, and the LIVE catalog dimensions — every attribute and grading ' +
-    'company that exists right now.\n\n' +
+    'sealed formats, sort grammars, facet dimensions, honors, reactions, and the LIVE catalog ' +
+    'dimensions: every attribute and grading company that exists right now.\n\n' +
     'Call this before guessing a filter value, and call it again rather than trusting a value you ' +
     'saw earlier in a long session. Attributes and grading companies grow whenever new products are ' +
     'ingested, which is exactly why no tool description in this server lists them. A filter value ' +
@@ -43,7 +44,7 @@ export const getVocab = defineTool({
   annotations: READ_ONLY,
   mutates: false,
   async handler(input, ctx) {
-    const vocab = await ctx.client.request<Record<string, unknown>>('GET', '/vocab');
+    const vocab = await ctx.client.request<Record<string, unknown>>('GET', api`/vocab`);
     const wanted = input.fields?.length
       ? Object.fromEntries(Object.entries(vocab).filter(([k]) => input.fields!.includes(k)))
       : vocab;
@@ -81,7 +82,7 @@ export const explainMetrics = defineTool({
   annotations: READ_ONLY,
   mutates: false,
   async handler(input, ctx) {
-    const glossary = await ctx.client.request<Record<string, MetricInfo>>('GET', '/glossary');
+    const glossary = await ctx.client.request<Record<string, MetricInfo>>('GET', api`/glossary`);
     const detail = input.detail ?? true;
 
     let entries = Object.entries(glossary);

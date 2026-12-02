@@ -11,6 +11,7 @@
  */
 
 import type { McpServer } from '@modelcontextprotocol/server';
+import { type ApiPath, api } from '../client.js';
 import type { ToolContext } from '../context.js';
 
 interface ResourceModule {
@@ -20,7 +21,7 @@ interface ResourceModule {
   description: string;
   mimeType: string;
   /** Path on the slab API whose body is served verbatim. */
-  path: string;
+  path: ApiPath;
 }
 
 export const RESOURCES: ResourceModule[] = [
@@ -33,7 +34,7 @@ export const RESOURCES: ResourceModule[] = [
       'dimensions (brands, teams, attributes, finishes, grading companies) that grow as sets are ' +
       'seeded. Read this instead of assuming a filter value.',
     mimeType: 'application/json',
-    path: '/vocab',
+    path: api`/vocab`,
   },
   {
     name: 'glossary',
@@ -43,7 +44,7 @@ export const RESOURCES: ResourceModule[] = [
       'Plain-language definition of every metric the slab API returns, keyed by namespaced id. Use ' +
       "slab's wording when explaining a number to a user rather than composing your own.",
     mimeType: 'application/json',
-    path: '/glossary',
+    path: api`/glossary`,
   },
   {
     name: 'openapi',
@@ -54,7 +55,7 @@ export const RESOURCES: ResourceModule[] = [
       'read this when you need to know exactly what a field means or what an endpoint returns. Large ' +
       '— fetch it deliberately, not by default.',
     mimeType: 'application/json',
-    path: '/openapi.json',
+    path: api`/openapi.json`,
   },
 ];
 

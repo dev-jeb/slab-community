@@ -32,7 +32,14 @@ export function money(value: number | string | null | undefined): string {
   if (value === null || value === undefined || value === '') return '—';
   const n = typeof value === 'string' ? Number(value) : value;
   if (!Number.isFinite(n)) return '—';
-  return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return n < 0 ? `-$${abs}` : `$${abs}`;
+}
+
+/** "1 sale", "3 sales", "1,204 sales". */
+export function plural(n: number | null | undefined, noun: string, nouns = `${noun}s`): string {
+  const value = n ?? 0;
+  return `${value.toLocaleString('en-US')} ${value === 1 ? noun : nouns}`;
 }
 
 /** A 0-1 ratio as a percentage. `portfolio_roi: 0.0645` reads as `6.45%`. */

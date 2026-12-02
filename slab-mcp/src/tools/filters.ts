@@ -25,9 +25,11 @@ export const cardFilterShape = {
   q: z.string().optional().describe('Free text across player name, set name, and card number. Start here when the user gave you a phrase rather than structured criteria.'),
   subject: z.string().optional().describe('Player name, case-insensitive substring match (e.g. "mcdavid").'),
   subject_exact: z.boolean().optional().describe('Match `subject` exactly instead of as a substring.'),
+  subject_all: list('Player names the card must feature ALL of — dual and combo cards (e.g. ["Bedard", "Celebrini"]).'),
   card_number: z.string().optional().describe('Card number, exact match (e.g. "YG-201").'),
 
   set_slug: list('Set slug(s), any-of. Precise catalog membership. Slugs come from search_sets.'),
+  release: list('Set UUID(s) treated as the box that was opened: matches every card physically pulled from that product, including update cards for older sets that it carries. UUIDs come from search_sets.'),
   brand: list('Brand name(s), any-of. Valid values come from get_vocab.'),
   subset: list('Subset / insert name(s), any-of (e.g. "Young Guns").'),
   year: z.number().int().optional().describe('Exact season-start year — 2025 means the 2025-26 season.'),
@@ -35,6 +37,10 @@ export const cardFilterShape = {
   year_max: z.number().int().optional().describe('Maximum season-start year, inclusive.'),
   team: list('Team name(s), any-of — the team the player is shown with on the card.'),
   league: list('League name(s), any-of.'),
+  sport: list('Sport name(s), any-of.'),
+  honor: list('Honor(s) the pictured player holds, any-of: a trophy won, a draft position, a milestone club, a Stanley Cup. The live list is `honors` in get_vocab.'),
+  honor_year_min: z.number().int().optional().describe('With `honor`: held from this season-start year on.'),
+  honor_year_max: z.number().int().optional().describe('With `honor`: held up to this season-start year.'),
 
   attribute: list('Attribute name(s), any-of (e.g. "Rookie", "Autograph"). Valid values come from get_vocab.'),
   attribute_all: list('Attribute name(s) the card must have ALL of.'),

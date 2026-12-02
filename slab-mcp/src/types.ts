@@ -1,82 +1,54 @@
 /**
- * Structural types for the slice of the slab wire contract this server reads.
+ * The slab wire types this server reads, by name.
  *
- * These are read-side conveniences for formatting, NOT a re-specification of
- * the API. `GET /openapi.json` is authoritative; anything here that disagrees
- * with it is a bug in here. Every field is optional on purpose — a response
- * that grows a field must not break formatting, and a field that moves should
- * degrade to "not shown" rather than throw.
+ * Every one is an alias into `generated/api.ts`, which `npm run api:sync` generates from the live
+ * API's OpenAPI spec. Nothing here is hand-written: in 2026-11 the API renamed `prices` to
+ * `price_points` and a set's top cards from `items` to `cards`, the hand-written types this file
+ * used to hold kept compiling, and three tools printed dashes for months. Now a renamed field fails
+ * `npm run typecheck`.
  */
 
-export interface SubjectOut {
-  name?: string;
-  team?: string | null;
-}
+import type { components } from './generated/api.js';
 
-export interface AttributeOut {
-  name?: string;
-}
+type Schemas = components['schemas'];
 
-export interface FmvSummary {
-  fair_market_value?: number | null;
-  grade_key?: string | null;
-  sample_size?: number | null;
-  price_change_30d?: number | null;
-}
+export type CardOut = Schemas['CardOut'];
+export type CardSearchResult = Schemas['CardSearchResult'];
+export type SetOut = Schemas['SetOut'];
+export type SetSearchResult = Schemas['SetSearchResult'];
+export type SealedProductOut = Schemas['SealedProductOut'];
+export type SealedMarket = Schemas['SealedMarket'];
+export type SealedPriceHistory = Schemas['SealedPriceHistory'];
+export type SetTopCards = Schemas['SetTopCards'];
+export type CardMarket = Schemas['CardMarket'];
+export type CardComps = Schemas['CardComps'];
+export type CardPriceHistory = Schemas['CardPriceHistory'];
+export type CardSerials = Schemas['CardSerials'];
+export type GradingDesk = Schemas['GradingDesk'];
+export type FmvSummary = Schemas['FmvSummary'];
+export type CardCopyOut = Schemas['CardCopyOut'];
+export type CollectionResult = Schemas['CollectionResult'];
+export type SetGroupResult = Schemas['SetGroupResult'];
+export type DashboardStats = Schemas['DashboardStats'];
+export type HighlightCard = Schemas['HighlightCard'];
+export type PortfolioHistory = Schemas['PortfolioHistory'];
+export type TargetList = Schemas['TargetList'];
+export type TargetOut = Schemas['TargetOut'];
+export type CommunityBoard = Schemas['CommunityBoard'];
+export type CardOfTheDay = Schemas['CardOfTheDay'];
+export type CommunityFavorite = Schemas['CommunityFavorite'];
+export type CommunityMostWanted = Schemas['CommunityMostWanted'];
+export type MarketReadingSeries = Schemas['MarketReadingSeries'];
+export type CustomSetOut = Schemas['CustomSetOut'];
+export type CustomSetSearchResult = Schemas['CustomSetSearchResult'];
+export type CustomSetDetail = Schemas['CustomSetDetail'];
+export type VocabOut = Schemas['VocabOut'];
+export type BreakOut = Schemas['BreakOut'];
+export type LotOut = Schemas['LotOut'];
 
-export interface CardOut {
-  uuid: string;
-  card_number?: string;
-  brand?: string | null;
-  set_name?: string | null;
-  set_slug?: string | null;
-  season?: string | null;
-  year?: number | null;
-  subset?: string | null;
-  finish?: string | null;
-  print_run?: number | null;
-  subjects?: SubjectOut[];
-  attributes?: AttributeOut[];
-  owned_quantity?: number | null;
-  market?: FmvSummary | null;
-}
-
-export interface SetOut {
-  uuid: string;
-  name?: string | null;
-  slug?: string;
-  brand?: string | null;
-  season?: string | null;
-  year?: number | null;
-  card_count?: number | null;
-  box_price?: number | null;
-}
-
-export interface Paged<T> {
-  total?: number;
-  limit?: number;
-  offset?: number;
-  items?: T[];
-  facets?: Record<string, Array<{ value: string; count: number }>> | null;
-  summary?: Record<string, unknown> | null;
-}
-
-export interface CardCopyOut {
-  uuid: string;
-  card_uuid?: string;
-  quantity?: number;
-  serial_number?: number | null;
-  grading_company?: string | null;
-  grade?: string | null;
-  acquired_date?: string | null;
-  cost_basis?: number | null;
-  status?: string;
-  storage_location?: string | null;
-  market?: Record<string, unknown> | null;
-  card?: CardOut | null;
-}
-
-export interface AccountOut {
-  default_collector_uuid?: string | null;
-  collectors?: Array<{ uuid: string; handle?: string | null }>;
+/** A glossary entry as the API embeds it beside the numbers it defines. */
+export interface MetricInfo {
+  label?: string;
+  summary?: string;
+  detail?: string;
 }

@@ -47,10 +47,14 @@ export class ApiConnectionError extends Error {
  */
 const STATUS_HINTS: Record<number, string> = {
   401: 'The API key is missing, unknown, revoked, or disabled. This is a configuration problem on the user\'s machine — tell them to check SLAB_API_KEY in their MCP client config. Do not retry.',
-  404: 'Either the UUID does not exist or it belongs to another account. slab does not distinguish the two, on purpose. Re-run the matching search tool to get a current UUID rather than guessing one.',
+  404: 'Either the UUID does not exist or it belongs to another account. slab does not distinguish the two, on purpose. Re-run the matching search tool to get a current UUID rather than guessing one. On a collection tool it can also mean this account has no collector yet: the user creates one by signing in at collection.slab.dev-jeb.com.',
   409: 'The request conflicts with existing data (usually a duplicate). Read the current state before writing again.',
   422: 'The request body failed validation. Check the field names and value vocabularies with get_vocab, then retry.',
-  429: 'Rate limited. Wait before retrying, and batch work into fewer, larger calls.',
+  429: 'Rate limited, and still limited after the server waited and retried. Wait before retrying, and batch work into fewer, larger calls.',
+  500: 'The slab API failed on this request. Retrying the identical call is unlikely to help; tell the user, and try a narrower request.',
+  502: 'The slab API was unreachable for a moment, and still was after two retries. Try again shortly.',
+  503: 'The slab API was unavailable, and still was after two retries. Try again shortly.',
+  504: 'The slab API took too long, and still did after two retries. Try a narrower request (a smaller limit, fewer filters at once).',
 };
 
 export interface ToolErrorResult {

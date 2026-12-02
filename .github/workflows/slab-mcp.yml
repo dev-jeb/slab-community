@@ -1,4 +1,13 @@
 # Path-filtered so one tool's red build never blocks another's, per CONTRIBUTING.md.
+#
+# Two jobs:
+#   test     — every push and PR: typecheck (sources and typed test fixtures), the offline tests,
+#              and the build. No network, no key.
+#   contract — every Monday, and by hand: re-read the LIVE API's OpenAPI spec, regenerate the wire
+#              types from it, and typecheck and test against them. A field the API renamed or
+#              dropped fails here within a week, instead of a tool quietly printing dashes (which
+#              is what happened in 2026-11). With the SLAB_API_KEY secret set, it also runs the
+#              live smoke test of every read tool. A red run emails the repo owner.
 name: slab-mcp
 
 on:
@@ -7,6 +16,12 @@ on:
     paths: ['slab-mcp/**', '.github/workflows/slab-mcp.yml']
   pull_request:
     paths: ['slab-mcp/**', '.github/workflows/slab-mcp.yml']
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 defaults:
   run:
@@ -14,6 +29,7 @@ defaults:
 
 jobs:
   test:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,3 +43,29 @@ jobs:
       # Pure and offline — no network, no API key, no server.
       - run: npm test
       - run: npm run build
+
+  contract:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: slab-mcp/package-lock.json
+      - run: npm ci
+      - name: Regenerate the wire types from the live API
+        run: npm run api:sync
+      - name: Typecheck and test against them
+        run: |
+          npm run typecheck
+          npm test
+      - name: Smoke-test every read tool against the live API
+        env:
+          SLAB_API_KEY: ${{ secrets.SLAB_API_KEY }}
+        run: |
+          if [ -z "$SLAB_API_KEY" ]; then echo "No SLAB_API_KEY secret; skipping the live smoke test."; exit 0; fi
+          npm run smoke
+      - name: Say when the snapshot is behind
+        run: git diff --quiet -- api/openapi.json || echo "::notice::The API spec changed since api/openapi.json was committed, and everything still passes. Run npm run api:sync and commit it."

@@ -1,0 +1,6 @@
+{
+  "//": "`npm run typecheck`: the sources AND the tests. The tests' fixtures are typed with the API's generated wire types, so a fixture the API no longer matches fails here. The build (tsconfig.json) still compiles src/ only.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true, "rootDir": "." },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

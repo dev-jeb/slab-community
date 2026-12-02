@@ -15,6 +15,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { ToolContext } from '../context.js';
 import { toToolError } from '../errors.js';
 import { catalogTools } from './catalog.js';
+import { chaseTools } from './chases.js';
 import { collectionTools } from './collection.js';
 import { communityTools } from './community.js';
 import { metaTools } from './meta.js';
@@ -27,6 +28,7 @@ export const READ_TOOLS: ToolModule[] = [
   ...catalogTools,
   ...pricingTools,
   ...collectionTools,
+  ...chaseTools,
   ...communityTools,
   ...metaTools,
 ];
