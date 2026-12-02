@@ -46,7 +46,7 @@ const SETUP_HELP =
   '                          security find-generic-password -s slab-mcp -w   (macOS Keychain)\n' +
   '                          op read "op://Private/slab/credential"          (1Password)\n' +
   '                          pass show slab/api-key                          (pass)\n' +
-  'Get a key at https://app.slab.dev-jeb.com -> Account -> API Keys.';
+  'Get a key at https://collection.slab.dev-jeb.com/account/api-keys (account menu -> Manage account -> API keys).';
 
 export function resolveApiKey(env: NodeJS.ProcessEnv = process.env): ResolvedKey {
   const literal = env.SLAB_API_KEY?.trim();

@@ -3,7 +3,7 @@
  *
  * All three are documents the slab API already publishes as the authoritative
  * version of themselves. Exposing them here rather than restating them is the
- * same rule the slab portal follows for its docs site: never hand-copy a
+ * same rule slab's docs follow: never hand-copy a
  * machine-generated surface, because the copy drifts and the generated one
  * can't.
  *

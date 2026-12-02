@@ -19,7 +19,7 @@ It is **read-only by default**: the write tools are not registered unless you tu
 ## Prerequisites
 
 - **Node.js 20+** ([nodejs.org](https://nodejs.org))
-- A **slab API key**: sign in at [app.slab.dev-jeb.com](https://app.slab.dev-jeb.com) → Account → API Keys. Accounts are free.
+- A **slab API key**: sign in at [collection.slab.dev-jeb.com](https://collection.slab.dev-jeb.com) and create one under your account's [API keys](https://collection.slab.dev-jeb.com/account/api-keys) (account menu → Manage account → API keys). Accounts are free.
 
 ## Install
 
@@ -153,7 +153,7 @@ has never heard of works too.
 
 Two more things worth doing, both of which slab already supports:
 
-- **Mint a dedicated key for the MCP** and name it (slab portal → Account → API Keys). Keys carry
+- **Mint a dedicated key for the MCP** and name it (your account's [API keys](https://collection.slab.dev-jeb.com/account/api-keys)). Keys carry
   a label and `last_used_dt` and revoke individually, so an agent-held key can be killed without
   disturbing your CLI or scripts, and you can see when it was last used.
 - **Leave writes off** unless you need them. A read-only key-holder cannot damage your collection

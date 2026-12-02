@@ -5,7 +5,7 @@
  * follows that: no tool description here lists brands, teams, attributes, or
  * finishes, and none writes its own definition of a metric. A list copied into
  * this repo would be stale the next time a set is seeded, and a hand-written
- * gloss of `priced_coverage` would drift from the one the portal and CLI show.
+ * gloss of `priced_coverage` would drift from the one the collection site and CLI show.
  *
  * They are two tools, not one, because they answer different questions and a
  * model picks tools by name: `get_vocab` is "what may I send", and
@@ -67,7 +67,7 @@ export const explainMetrics = defineTool({
     'Use this whenever you report a figure you have not explained before, and whenever a user asks ' +
     'what something means — "what is cost basis", "what does priced coverage tell me", "is my ROI ' +
     'good". Quote or closely follow this wording instead of composing your own. There is exactly ' +
-    'one source of truth for it, shared by the API, the portal, and the CLI, so an explanation you ' +
+    'one source of truth for it, shared by the API, the collection site, and the CLI, so an explanation you ' +
     'take from here matches what the user sees everywhere else in slab; one you invent will not.\n\n' +
     'It matters most for the numbers that mislead quietly: which values rest on a thin sample, why ' +
     'a price series tracks an appraisal rather than the month\'s sales, and why the portfolio series ' +

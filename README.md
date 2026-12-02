@@ -1,6 +1,6 @@
 # slab community
 
-Open-source tools built on top of the [slab](https://app.slab.dev-jeb.com) trading-card API.
+Open-source tools built on top of the [slab](https://collection.slab.dev-jeb.com) trading-card API.
 
 slab is a hosted API for trading-card catalog, collection, and pricing data. **This repo is not
 slab.** The API is closed source and runs as a hosted
@@ -40,8 +40,10 @@ The collection web app that started here now lives at [collection.slab.dev-jeb.c
 
 ## Before you build
 
-You'll need an API key: sign in at [app.slab.dev-jeb.com](https://app.slab.dev-jeb.com) → Account →
-API Keys. Keys are per-account and act for a collector.
+You'll need an API key: sign in at [collection.slab.dev-jeb.com](https://collection.slab.dev-jeb.com) and
+create one under your account's [API keys](https://collection.slab.dev-jeb.com/account/api-keys) (account menu → Manage account → API keys).
+Keys are per-account and act for a collector. The docs are at
+[collection.slab.dev-jeb.com/docs](https://collection.slab.dev-jeb.com/docs).
 
 The contract is machine-readable and always current — build against it, don't hand-copy it:
 

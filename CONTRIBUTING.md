@@ -54,7 +54,7 @@ slab API itself rather than in a tool here, [Discord](https://discord.gg/FWNWqrX
   rather than hardcoding your own copies. They grow over time; a hardcoded copy silently rots.
 - **API keys stay server-side.** A key in browser-side code is exposed to anyone who opens devtools
   and carries the caller's entire account. Proxy through a backend you control.
-- Get a key at [app.slab.dev-jeb.com](https://app.slab.dev-jeb.com) → Account → API Keys. Use your
+- Get a key under your account's [API keys](https://collection.slab.dev-jeb.com/account/api-keys) on collection.slab.dev-jeb.com. Use your
   own for development; never commit one, and never ship one in a default config.
 
 ## Review and merge

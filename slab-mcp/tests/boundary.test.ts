@@ -38,8 +38,8 @@ describe('only the slab API', () => {
     for (const { text } of await sources()) {
       for (const match of text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) hosts.add(match[1]!.toLowerCase());
     }
-    // The API, and the collection site named in an error hint (text for the user, never fetched).
-    const allowed = new Set(['api.slab.dev-jeb.com', 'collection.slab.dev-jeb.com', 'app.slab.dev-jeb.com', 'api.slab.example']);
+    // The API, and the collection site named in help text (for the user to open, never fetched).
+    const allowed = new Set(['api.slab.dev-jeb.com', 'collection.slab.dev-jeb.com', 'api.slab.example']);
     for (const host of hosts) assert.ok(allowed.has(host), `unexpected host in source: ${host}`);
   });
 
